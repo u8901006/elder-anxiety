@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Elder Anxiety Daily &middot; 老年焦慮文獻日報 &middot; 2026年12月30日</title>
+<meta name="description" content="2026年12月30日 老年焦慮文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: #fffdf8; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 120px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .links-section { margin-top: 48px; animation: fadeUp 0.5s ease 0.4s both; }
+  .link-card { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); margin-bottom: 10px; }
+  .link-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .link-icon { font-size: 28px; flex-shrink: 0; }
+  .link-text { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .link-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 80px; font-size: 11px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">👴</div>
+    <div class="header-text">
+      <h1>Elder Anxiety Daily &middot; 老年焦慮文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月30日（週三）</span>
+        <span class="badge badge-count">📊 47 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">本日文獻顯示老年焦慮研究正由單一症狀篩檢轉向多模態、多學科整合評估，特別在伴隨慢性疼痛、糖尿病、衰弱及心血管疾病等多重共病的情境下，數位介入（如 VR）與非藥物療法（如針灸）逐漸受臨床重視。另一亮點為照顧者心理健康與社會決定因素（如孤獨感、家暴）對老年人焦慮的影響愈受關注，提示需從個體延伸至家庭與社區層面建立預防體系。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🩸</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>2型糖尿病老年患者焦慮症狀篩檢的名圖開發：橫斷面研究</h3>
+          <p class="journal-source">Medicine &middot; Development of a nomogram for identifying anxiety symptoms in elderly patients with type 2 diabetes mellitus: A cross-sectional study.</p>
+          <p>本研究為老年2型糖尿病患者建立並驗證一個具良好區辨度（C-index 0.810）的焦慮篩檢名圖，顯示高齡、較高BMI、較少社會參與、較低家庭收入、非員工或商業保險、無運動及較長糖尿病病程與焦慮症狀呈正相關，可支援門診快速識別高風險族群。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">65歲以上之2型糖尿病門診患者（n=375）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">以多變量邏輯迴歸與名圖模型識別焦慮症狀（Self-Rating Anxiety Scale, SAS）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">焦慮篩檢陽性組（SAS指數＞50）與陰性組比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">識別焦慮症狀的預測模型，偏差校正一致指數0.810，靈敏度0.918，特異度0.574</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">篩檢評估</span><span class="tag">多重共病</span><span class="tag">老年護理</span><span class="tag">社會決定因素</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43245197/" target="_blank" rel="noopener noreferrer">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>老年人中度抑鬱症狀下的自殺念頭：功能與情感指標超越症狀閾值</h3>
+          <p class="journal-source">Journal of affective disorders &middot; Suicidal ideation in older adults with minimal depressive symptoms: Functional and affective indicators beyond symptom thresholds.</p>
+          <p>在抑鬱症狀輕微（PHQ-8＜5）的韓國老年人中，仍有7.7%報告過去一年有自殺念頭，且較差的自我評估健康、主觀認知主訴及焦慮症狀為獨立預測因子，顯示僅依憑抑鬱症狀計數篩檢可能遺漏高風險老年人。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">韓國社區老年人，抑鬱症狀輕微（PHQ-8＜5；n=5716）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">評估自我評估健康、主觀認知主訴及焦慮症狀對自殺念頭的預測價值</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">有自殺念頭與無自殺念頭組別比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">過去一年自殺念頭（PHQ-9第9項或相關評估），較差自我評估健康（OR 1.33）、主觀認知主訴（OR 1.15）及焦慮症狀（OR 1.29）為獨立相關因子，加入此三指標後區辨度提升（ΔAUC=0.051）</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">老年憂鬱症</span><span class="tag">篩檢評估</span><span class="tag">輕度認知障礙</span><span class="tag">長期照護</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43234227/" target="_blank" rel="noopener noreferrer">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🥽</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>老年膝關節單髁置換術術前沉浸式虛擬實境心理干預對焦慮與術後恢復之影響：隨機對照試驗</h3>
+          <p class="journal-source">The Journal of arthroplasty &middot; Effect of Preoperative Immersive Virtual Reality Psychological Intervention on Anxiety and Postoperative Recovery Quality in Elderly Patients Undergoing Unicompartmental Knee Arthroplasty: A Randomized Clinical Trial.</p>
+          <p>15分鐘術前沉浸式VR引導放鬆可顯著降低老年單髁膝關節置換術患者的術前焦慮（APAIS差異-5.80，P＜0.001，Cohen's d=-1.90），並改善術後焦慮、恢復質量、疼痛與睡眠，為非藥物術前焦慮干預提供有力證據。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">預定接受單髁膝關節置換術（UKA）之ASA II-III級老年患者（n=68，完整資料n=60）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">15分鐘沉浸式VR導引放鬆（自然場景、音樂、呼吸運動、漸進式肌肉鬆弛、正念引導）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">常規照護（對照組）</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">術前即時焦慮（APAIS），次要指標包括SAS、QoR-15、運動疼痛VAS、睡眠品質、CRP、血流動力學及麻醉藥劑量</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">數位認知行為治療</span><span class="tag">正念</span><span class="tag">運動介入</span><span class="tag">多重共病</span><span class="tag">老年護理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43250738/" target="_blank" rel="noopener noreferrer">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">💊</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>急性髓系白血病高齡患者接受誘導化療期間功能與社會因素的預後與序列評估</h3>
+          <p class="journal-source">Blood neoplasia &middot; Prognostic and serial assessment of functional and psychosocial factors in older adults receiving AML induction chemotherapy.</p>
+          <p>在高齡急性髓系白血病患者中，疾病相關變數而非功能或社會因素預測總生存率；抑鬱或焦慮對總生存無顯著影響，但認知功能與復原力持續受損，凸顯支持性干預的重要標的。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">60歲以上新診斷急性髓系白血病接受誘導化療之患者（n=82）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">基線與序列評估健康相關生活品質、功能狀態、心理困擾、復原力、共病與功能獨立性</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">依疾病相關變數與患者報告結果分層比較總生存率</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">總生存率（OS）為主要終點；HRQoL與心理困擾為次要終點，抑鬱或焦慮對OS無顯著影響</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">多重共病</span><span class="tag">老年護理</span><span class="tag">長期照護</span><span class="tag">篩檢評估</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43182363/" target="_blank" rel="noopener noreferrer">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">🌏</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>55歲及以上亞洲精神科患者中抑鬱與焦慮症狀與隱居症的關聯：非線性關係發現</h3>
+          <p class="journal-source">Psychogeriatrics : the official journal of the Japanese Psychogeriatric Society &middot; Associations Between Depressive and Anxiety Symptoms With Hikikomori in Asian Psychiatric Patients Aged 50 Years and Older: Non-Linear Relationship Findings From the REAP-AD3.</p>
+          <p>在55歲及以上亞洲精神科患者中，抑鬱（PHQ-9）與焦慮（GAD-7）症狀與隱居症呈獨立且非線性關聯，於PHQ-9＜14及GAD-7＜8時風險上升較陡，提示輕至中度症狀即需關注社交退縮。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">11個亞洲國家及地區之55歲及以上精神科門診患者（n=837）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">以PHQ-9評估抑鬱症狀、GAD-7評估焦慮症狀，隱居症以25項隱居問卷評估</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">依症狀嚴重程度分層比較隱居症盛行率與關聯強度</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">隱居症（盛行率54.0%），PHQ-9與GAD-7與隱居症呈非線性關聯，拐點分別於PHQ-9 14.0及GAD-7 8.0</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">老年憂鬱症</span><span class="tag">社會孤立</span><span class="tag">失智症</span><span class="tag">篩檢評估</span><span class="tag">跨文化</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43190601/" target="_blank" rel="noopener noreferrer">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">🪡</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>精神科住院病人整合針灸症狀管理：品質改善先導計畫</h3>
+          <p class="journal-source">The American journal of nursing &middot; Integrating Acupuncture for Inpatient Symptom Management.</p>
+          <p>住院內整合針灸服務可行且安全，顯著改善疼痛、焦慮與噁心（焦慮分數下降-1.31，P＜0.001），為老年患者提供低風險非藥物焦慮緩和選項。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">住院於兩個腫瘤/內外科醫療科室之合資格住院患者（n=112）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">住院期間之針灸症狀管理服務</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">針灸前後ESAS-r症狀強度評分比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">疼痛、焦慮、噁心等症狀評分改善，焦慮臨床顯著下降-1.31分（95% CI -1.69至-0.94）</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">藥物治療</span><span class="tag">心理治療</span><span class="tag">安寧療護</span><span class="tag">老年護理</span><span class="tag">多重共病</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43243506/" target="_blank" rel="noopener noreferrer">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">❤️</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>衰弱風險預測模型於經皮冠狀動脈介入術後老年冠心病患者之建構：基於機器學習</h3>
+          <p class="journal-source">Clinical cardiology &middot; Construction of a Frailty Risk Prediction Model for Elderly Patients With Coronary Heart Disease After PCI Based on Machine Learning.</p>
+          <p>隨機森林模型在預測經PCI後老年冠心病患者衰弱風險方面表現最佳（AUC 0.922），焦慮與憂鬱為關鍵預測變數之一，有助於早期識別並實施預防性干預。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">於中國吉林省一家三級醫院接受PCI之老年冠心病患者（n=502）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">以機器學習模型（LR、SVM、RF、XGBoost）預測衰弱風險</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">四種模型效能比較，以隨機森林為最佳模型</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">衰弱發生（40.6%患者發展衰弱），RF模型AUC 0.922，準確度0.861，焦慮為14項關鍵預測因子之一</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">衰弱症</span><span class="tag">多重共病</span><span class="tag">篩檢評估</span><span class="tag">老年護理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43251599/" target="_blank" rel="noopener noreferrer">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#8</span>
+            <span class="emoji-icon">🕌</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>老年人心理素養：以色列太區阿拉伯老年成人的質性研究</h3>
+          <p class="journal-source">Journal of gerontological social work &middot; Mental Health Literacy Among Older Arab Adults in Israel's Triangle Region: A Qualitative Study.</p>
+          <p>以色列太區65歲以上阿拉伯老年人常將焦慮與憂鬱症狀歸因於正常老化，污名與服務認知不足阻礙求助，而家庭支持與宗教實踐為主要自助策略，凸顯跨文化心理素養介入的必要性。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">以色列太區65歲及以上阿拉伯老年成人（n=20，半結構訪談）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">探索心理素養（依Jorm六項架構）、求助障礙與促進因素</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同社會文化背景下老年人對焦慮與憂鬱的認知與應對模式</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">參與者常將焦慮與憂鬱視為正常老化，污名阻礙求助，家庭支持與先前正面治療經驗促進求助，偏好專業資訊來源但對可用服務認知不足</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">跨文化</span><span class="tag">社會決定因素</span><span class="tag">老年護理</span><span class="tag">篩檢評估</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43242084/" target="_blank" rel="noopener noreferrer">閱讀原文 &rarr;</a>
+          </div>
+        </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📱</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>整合患者報告結果測量與敘事以進行癌症治療期間的以人為中心健康監測：縱貫混合方法研究</h3>
+          <p class="journal-source">Journal of nursing scholarship : an official publication of Sigma Theta Tau International Honor Society of Nursing</p>
+          <p>在婦女癌症治療期間，焦慮隨時間下降，而主觀幸福感保持穩定；敘事與PROMs整合可更全面了解患者應對與日常生活調適，雖非專門針對老年族群。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">篩檢評估</span><span class="tag">多重共病</span><span class="tag">長期照護</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43251628/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">❤️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>經皮冠狀動脈介入術後老年冠心病患者衰弱風險預測模型之建構：基於機器學習</h3>
+          <p class="journal-source">Clinical cardiology</p>
+          <p>隨機森林模型在預測經PCI後老年冠心病患者衰弱風險方面表現最佳（AUC 0.922），焦慮與憂鬱為關鍵預測變數之一，有助於早期識別並實施預防性干預。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">衰弱症</span><span class="tag">多重共病</span><span class="tag">篩檢評估</span><span class="tag">老年護理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43251599/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>慢性膝疼痛伴輕度認知障礙患者重複經顱磁刺激之神經影像與運動導向目標選擇安全性與有效性：單盲對照二因子隨機試驗方案</h3>
+          <p class="journal-source">BMJ open</p>
+          <p>本方案擬以軌道額葉皮質與補充運動區作為雙重目標，對同時伴有慢性膝疼痛與輕度認知障礙的患者進行rTMS，仍屬研究方案，臨床結果尚待產出。</p>
+          <div class="card-footer">
+            <span class="tag">輕度認知障礙</span><span class="tag">慢性疼痛</span><span class="tag">神經影像</span><span class="tag">fMRI</span><span class="tag">功能性連結</span><span class="tag">老年焦慮</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43251146/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🥽</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>單髁膝關節置換術老年患者術前沉浸式虛擬實境心理干預對焦慮與術後恢復品質之影響：隨機臨床試驗</h3>
+          <p class="journal-source">The Journal of arthroplasty</p>
+          <p>15分鐘術前沉浸式VR引導放鬆可顯著降低老年單髁膝關節置換術患者的術前焦慮（APAIS差異-5.80，P＜0.001，Cohen's d=-1.90），並改善術後焦慮、恢復質量、疼痛與睡眠，為非藥物術前焦慮干預提供有力證據。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">數位認知行為治療</span><span class="tag">正念</span><span class="tag">運動介入</span><span class="tag">多重共病</span><span class="tag">老年護理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43250738/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🦴</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>經皮椎體成形術後一個月運動恐懼之預測價值：術前脊旁肌脂肪浸潤的附加預測價值：回顧性隊列研究</h3>
+          <p class="journal-source">Clinical interventions in aging</p>
+          <p>將術前L4/5脊旁肌脂肪浸潤加入臨床評估可略微改善經皮椎體成形術後一個月運動恐懼的機率預測準確度（Brier分數下降7.2%），但區辨度提升不確定，僅經內部驗證。</p>
+          <div class="card-footer">
+            <span class="tag">跌倒恐懼</span><span class="tag">老年焦慮</span><span class="tag">篩檢評估</span><span class="tag">老年護理</span><span class="tag">多重共病</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43248723/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩸</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>2型糖尿病老年患者焦慮症狀篩檢的名圖開發：橫斷面研究</h3>
+          <p class="journal-source">Medicine</p>
+          <p>本研究為老年2型糖尿病患者建立並驗證一個具良好區辨度（C-index 0.810）的焦慮篩檢名圖，顯示高齡、較高BMI、較少社會參與、較低家庭收入、非員工或商業保險、無運動及較長糖尿病病程與焦慮症狀呈正相關，可支援門診快速識別高風險族群。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">篩檢評估</span><span class="tag">多重共病</span><span class="tag">老年護理</span><span class="tag">社會決定因素</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43245197/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🦵</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>強度-平衡雙任務訓練與傳統平衡訓練對改善老年患者跌倒風險與身體功能之比較：回顧性隊列研究</h3>
+          <p class="journal-source">Medicine</p>
+          <p>12週強度-平衡雙任務訓練優於傳統平衡訓練，可更大幅降低跌倒風險、改善身體表現電池評分、步速與認知功能，並降低跌倒發生率（5.8% vs 15.4%），對焦慮相關跌倒恐懼具間接臨床價值。</p>
+          <div class="card-footer">
+            <span class="tag">跌倒恐懼</span><span class="tag">跌倒</span><span class="tag">運動介入</span><span class="tag">輕度認知障礙</span><span class="tag">老年焦慮</span><span class="tag">老年護理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43245187/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👨‍👩‍👧</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>孤獨感如何影響不同類型的家庭照顧者？</h3>
+          <p class="journal-source">Journal of Alzheimer's disease : JAD</p>
+          <p>照顧者可依心理社會變數區分為不同類型，孤獨感是「壓力過大」與「要求高」類型的重要維度，並與照護負擔、焦慮及照護的積極面顯著相關，支持個人化照護者干預的必要性。</p>
+          <div class="card-footer">
+            <span class="tag">照顧者負擔</span><span class="tag">老年焦慮</span><span class="tag">社會孤立</span><span class="tag">孤獨感</span><span class="tag">長期照護</span><span class="tag">失智症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43244777/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🪡</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>精神科住院病人整合針灸症狀管理：品質改善先導計畫</h3>
+          <p class="journal-source">The American journal of nursing</p>
+          <p>住院內整合針灸服務可行且安全，顯著改善疼痛、焦慮與噁心（焦慮分數下降-1.31，P＜0.001），為老年患者提供低風險非藥物焦慮緩和選項。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">藥物治療</span><span class="tag">心理治療</span><span class="tag">安寧療護</span><span class="tag">老年護理</span><span class="tag">多重共病</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43243506/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🦠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>澳洲全科診所中後期新冠症候群患者與急性新冠及上呼吸道感染患者在診斷前後的特徵、症狀、檢查與處方：回顧性隊列研究</h3>
+          <p class="journal-source">BMJ open</p>
+          <p>後期新冠症候群患者較常為女性、中年及伴有憂鬱/焦慮等既往精神疾病，症狀包含疼痛、疲勞、焦慮與擔憂，提示精神共病在長期新冠管理中的重要性。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">多重共病</span><span class="tag">長期照護</span><span class="tag">篩檢評估</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43243333/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🦵</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>慢性腰痛患者應對方式的數據驅動亞型分組：忍耐型應對風格研究</h3>
+          <p class="journal-source">European journal of pain (London, England)</p>
+          <p>在美國慢性腰痛患者中可識別出四種應對亞型，包含「適應性應對者」、「忍耐者」、「焦慮/憂鬱嘗試忍耐者」及「過度警覺者」，焦慮與憂鬱是區分亞型的重要心理社會因素，但研究對象非專門老年族群。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">慢性疼痛</span><span class="tag">心理治療</span><span class="tag">認知行為治療</span><span class="tag">篩檢評估</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43242205/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🏥</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>諮詢連絡精神科急診轉診之患者亞型與預測因子：隊列研究</h3>
+          <p class="journal-source">Australasian psychiatry : bulletin of Royal Australian and New Zealand College of Psychiatrists</p>
+          <p>全院諮詢連絡精神科轉診可區分為四個臨床亞型，其中「老年人伴重度憂鬱」為一獨立群體，自傷風險、自殺念頭及較年輕年齡預測急診轉診，焦慮為常見表現之一（28.1%）。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">老年憂鬱症</span><span class="tag">篩檢評估</span><span class="tag">多重共病</span><span class="tag">老年護理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43242090/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🕌</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>以色列太區阿拉伯老年成人心理素養：質性研究</h3>
+          <p class="journal-source">Journal of gerontological social work</p>
+          <p>以色列太區65歲以上阿拉伯老年人常將焦慮與憂鬱症狀歸因於正常老化，污名與服務認知不足阻礙求助，而家庭支持與宗教實踐為主要自助策略，凸顯跨文化心理素養介入的必要性。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">跨文化</span><span class="tag">社會決定因素</span><span class="tag">老年護理</span><span class="tag">篩檢評估</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43242084/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🫁</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>肺癌手術後患者健康行為管理之開發與可行性評估：採用干預繪圖架構之混合方法研究</h3>
+          <p class="journal-source">BMJ open</p>
+          <p>本研究為肺癌術後患者開發一套健康行為管理方案，可行性高且滿意度達93.3%，情緒與行為調節為關鍵決定因素，但未專門聚焦老年焦慮。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">長期照護</span><span class="tag">多重共病</span><span class="tag">老年護理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43240987/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🕊️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>姜濱羅興亞難民營初級保健整合姑息照護模式（PALLI-PHC）：實施研究</h3>
+          <p class="journal-source">BMJ open</p>
+          <p>難民營初級保健整合姑息照護模式提供廣泛服務，焦慮與擔憂為常見症狀，證明在資源有限環境中可將精神心理支持納入姑息照護，但研究對象非專門老年族群。</p>
+          <div class="card-footer">
+            <span class="tag">安寧療護</span><span class="tag">臨終焦慮</span><span class="tag">老年焦慮</span><span class="tag">長期照護</span><span class="tag">社會決定因素</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43240977/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⏳</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>由精神健康量表-5篩檢之情緒與焦慮症症狀與20年後死亡率：隊列研究</h3>
+          <p class="journal-source">Depression and anxiety</p>
+          <p>基線情緒與焦慮症症狀頻率與20年後死亡率呈正相關，症狀幾乎持續存在者之風險比為3.68，提示焦慮症狀可能為長期預後指標，但研究對象為一般成人而非專門老年族群。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">篩檢評估</span><span class="tag">流行病學</span><span class="tag">老年憂鬱症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43236372/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>瑞典初級保健行為健康模式實施後精神藥物處方模式</h3>
+          <p class="journal-source">Scandinavian journal of primary health care</p>
+          <p>整合行為健康模式與整體精神藥物處方減少11%相關，特別是抗精神病藥、抗焦慮藥及催眠鎮靜藥處方下降，顯示整合式照護可減少具依賴與濫用潛力藥物的使用，但高齡子群分析有限。</p>
+          <div class="card-footer">
+            <span class="tag">藥物治療</span><span class="tag">苯二氮平減藥</span><span class="tag">老年焦慮</span><span class="tag">心理治療</span><span class="tag">老年護理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43235869/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>抑鬱症狀極輕微老年人中的自殺念頭：超越症狀閾值之功能與情感指標</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>在抑鬱症狀輕微（PHQ-8＜5）的韓國老年人中，仍有7.7%報告過去一年有自殺念頭，且較差的自我評估健康、主觀認知主訴及焦慮症狀為獨立預測因子，顯示僅依憑抑鬱症狀計數篩檢可能遺漏高風險老年人。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">老年憂鬱症</span><span class="tag">篩檢評估</span><span class="tag">輕度認知障礙</span><span class="tag">長期照護</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43234227/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👴</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>墨西哥老年人老年虐待與心理困擾：橫斷面結構方程模型分析</h3>
+          <p class="journal-source">Journal of elder abuse &amp; neglect</p>
+          <p>老年虐待與心理困擾呈雙向關聯，孤獨感、功能依賴、女性及劇痛為重要相關因子，強調需將虐待預防與心理困擾干預整合，焦慮為心理困擾構念之一。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">孤獨感</span><span class="tag">社會決定因素</span><span class="tag">長期照護</span><span class="tag">老年護理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43230973/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📱</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>社區健康工作者使用行動健康應用程式為老年人進行健康管理之經驗與支持需求：中國質性訪談研究</h3>
+          <p class="journal-source">Journal of medical Internet research</p>
+          <p>社區健康工作者對行動健康應用程式體驗矛盾，既認為效率提升，也面臨技術焦慮與「隨時待命」工作負擔，系統穩定性與患者端障礙為主要挑戰，提示數位工具實施需配備技術支持。</p>
+          <div class="card-footer">
+            <span class="tag">遠距醫療</span><span class="tag">數位認知行為治療</span><span class="tag">老年護理</span><span class="tag">老年焦慮</span><span class="tag">社會決定因素</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43227328/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>疼痛復原力與認知功能之關聯：交錯滯後模型分析</h3>
+          <p class="journal-source">The Clinical journal of pain</p>
+          <p>在慢性骨骼肌肉疼痛老年人中，基線疼痛復原力（特別是認知/情感積極性）可預測6個月後較佳認知功能，而基線認知功能不預測後續疼痛復原力，焦慮作為共變數受控，提示復原力可能保護認知功能。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">慢性疼痛</span><span class="tag">輕度認知障礙</span><span class="tag">心理治療</span><span class="tag">篩檢評估</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43224858/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">😴</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>既往COVID-19感染與恢復性睡眠品質之關係：COPE計畫中以REST-Q分數評估</h3>
+          <p class="journal-source">Sleep medicine</p>
+          <p>既往COVID-19感染與較低恢復性睡眠品質相關，調整睡眠與情緒因素（含焦慮與憂鬱）後關聯減弱，感染次數越多REST-Q分數越低，提示長期新冠可能透過睡眠與精神健康途徑影響老年人。</p>
+          <div class="card-footer">
+            <span class="tag">失眠</span><span class="tag">老年焦慮</span><span class="tag">多重共病</span><span class="tag">長期照護</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43211266/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🦵</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>膝骨關節炎中神經病理性、諾西塑性及混合疼痛表型的機制導向臨床分型、心理社會結果與內在腦功能連結</h3>
+          <p class="journal-source">Pain</p>
+          <p>膝骨關節炎患者依疼痛機制分型後，混合神經病性/諾西塑性疼痛組於憂鬱、災難化思考、臨床疼痛及殘障方面結果最差，並顯示預前注意與默認模式網絡連結異常，焦慮相關心理社會因素為重要結果指標。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">慢性疼痛</span><span class="tag">神經影像</span><span class="tag">fMRI</span><span class="tag">功能性連結</span><span class="tag">心理治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43211018/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🎖️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>美國退伍軍人累積不良童年經驗與精神科結果：2025-2026年國家健康與復原力研究</h3>
+          <p class="journal-source">Journal of psychiatric research</p>
+          <p>每增加一個不良童年經驗，退伍軍人出現憂鬱、焦慮、PTSD、有害飲酒、自殺念頭及自殺未遂的風險皆顯著上升，提示童年創傷史應納入老年精神評估，但研究對象為退伍軍人而非一般老年人口。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">老年憂鬱症</span><span class="tag">篩檢評估</span><span class="tag">社會決定因素</span><span class="tag">長期照護</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43205291/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💪</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>重症肌無力惡化與症狀惡化相關因素：美國回顧性隊列研究</h3>
+          <p class="journal-source">Neurology. Clinical practice</p>
+          <p>重症肌無力患者中，併發憂鬱/焦慮與單獨生活等因素與惡化風險增加相關，顯示精神共病對神經肌肉疾病進程具有臨床意義，但研究對象年齡橫跨成人並非專門老年族群。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">多重共病</span><span class="tag">篩檢評估</span><span class="tag">老年護理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43198016/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🏥</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>危重症譫妄期間家屬的積極心理學支持：非隨機歷史對照研究</h3>
+          <p class="journal-source">Nursing in critical care</p>
+          <p>以PERMA為基礎之護理師主導家屬支持協議可改善創傷後成長、復原力，並降低焦慮、憂鬱與創傷後壓力症狀，雖設計限制因果推論，但為危重症家屬提供結構化簡短介入的框架。</p>
+          <div class="card-footer">
+            <span class="tag">照顧者負擔</span><span class="tag">老年焦慮</span><span class="tag">安寧療護</span><span class="tag">長期照護</span><span class="tag">心理治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43196161/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌏</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>55歲及以上亞洲精神科患者中抑鬱與焦慮症狀與隱居症的關聯：非線性關係發現</h3>
+          <p class="journal-source">Psychogeriatrics : the official journal of the Japanese Psychogeriatric Society</p>
+          <p>在55歲及以上亞洲精神科患者中，抑鬱（PHQ-9）與焦慮（GAD-7）症狀與隱居症呈獨立且非線性關聯，於PHQ-9＜14及GAD-7＜8時風險上升較陡，提示輕至中度症狀即需關注社交退縮。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">老年憂鬱症</span><span class="tag">社會孤立</span><span class="tag">失智症</span><span class="tag">篩檢評估</span><span class="tag">跨文化</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43190601/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>高齡急性髓系白血病患者接受誘導化療期間功能與社會因素的預後與序列評估</h3>
+          <p class="journal-source">Blood neoplasia</p>
+          <p>在高齡急性髓系白血病患者中，疾病相關變數而非功能或社會因素預測總生存率；抑鬱或焦慮對總生存無顯著影響，但認知功能與復原力持續受損，凸顯支持性干預的重要標的。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">多重共病</span><span class="tag">老年護理</span><span class="tag">長期照護</span><span class="tag">篩檢評估</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43182363/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👃</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>老化中的竇腦軸：嗅覺功能障礙、鼻腔微生態與竇腔功能與認知及神經精神結果之關聯：敘事性綜述</h3>
+          <p class="journal-source">La Clinica terapeutica</p>
+          <p>慢性鼻竇炎與憂鬱及焦慮症持續性關聯（焦慮風險比1.57-2.79），嗅覺障礙與認知下降及痴呆相關，提示竇腦軸可能為老年神經精神健康之新興臨床標的，但證據異質性高。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">失智症</span><span class="tag">神經影像</span><span class="tag">發炎標記</span><span class="tag">老年護理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43170625/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💉</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>SGLT2抑制劑治療期間嚴重糖尿病酮症酸中毒：基礎胰島素缺乏的角色</h3>
+          <p class="journal-source">La Clinica terapeutica</p>
+          <p>兩例SGLT2抑制劑相關重症酮症酸中毒病例顯示胰島素儲備極低，提示需確認胰島素使用並避免中斷，對老年糖尿病患者用藥安全具啟示，但與焦慮無直接關聯。</p>
+          <div class="card-footer">
+            <span class="tag">多重共病</span><span class="tag">老年護理</span><span class="tag">藥物治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43170591/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💻</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>精神健康照護遠距醫療使用驅動因素：橫跨大流行干擾之縱貫分析</h3>
+          <p class="journal-source">International journal of medical informatics</p>
+          <p>遠距精神保健使用於疫情期間迅速成長，但高齡者、少數族群及精神病/藥物相關患者使用障礙較大，焦慮症患者遠距使用較高，強調需促進公平獲取。</p>
+          <div class="card-footer">
+            <span class="tag">遠距醫療</span><span class="tag">老年焦慮</span><span class="tag">數位認知行為治療</span><span class="tag">社會決定因素</span><span class="tag">老年護理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43159861/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>脊椎護理即時患者報告結果之PROMIS自適應評估工具的開發、校準與臨床驗證（PROMIS-CAT）</h3>
+          <p class="journal-source">Spine</p>
+          <p>PROMIS-CAT可用較少問題即時評估焦慮、憂鬱等領域，經同位素迴歸校準後焦慮與憂鬱測量誤差大幅降低（平均絕對誤差約4 T分數），可減輕老年患者評估負擔，但主要驗證於脊椎護理場景。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">篩檢評估</span><span class="tag">老年焦慮量表</span><span class="tag">GAD-7</span><span class="tag">數位認知行為治療</span><span class="tag">老年護理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43158307/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌡️</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>氣候變遷對醫療體系員工影響之橫斷面調查</h3>
+          <p class="journal-source">The journal of climate change and health</p>
+          <p>氣候焦慮與憂鬱症狀在年輕及非白人員工中較高，高齡員工相對較低，整體臨床意義尚待確立，對老年焦慮領域僅具間接參考價值。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">社會決定因素</span><span class="tag">老年護理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43157074/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧪</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>社區老年人血清催產素水準與九年後憂鬱症狀之關聯：九年追蹤研究</h3>
+          <p class="journal-source">Journal of psychiatric research</p>
+          <p>基線較高血清催產素水準與九年後較低憂鬱症狀相關，但與焦慮無顯著關聯，提示催產素可能為老年憂鬱之生物標記，樣本極小（n=46）且非專門焦慮研究。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">老年憂鬱症</span><span class="tag">壓力荷爾蒙</span><span class="tag">篩檢評估</span><span class="tag">流行病學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43154111/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🎖️</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>9/11後美國退伍軍人癲癇共病表型、生活品質與生活滿意度之關係</h3>
+          <p class="journal-source">Epilepsy research</p>
+          <p>創傷後壓力、焦慮及憂鬱等共病表型與退伍軍人較差生活品質及生活滿意度相關，顯示需整合式照護以處理癲癇共病，焦慮為重要共病表型之一，但對象非老年族群。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">多重共病</span><span class="tag">心理治療</span><span class="tag">老年護理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43153993/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🚺</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>巴西南里奧格蘭德州围绝经期妇女家庭暴力與心理健康：橫斷面研究</h3>
+          <p class="journal-source">Maturitas</p>
+          <p>家庭暴力與围绝经期女性憂鬱、焦慮、壓力及創傷後壓力症狀顯著相關，焦慮水準在絕經前女性較高，提示常規篩檢暴力暴露對精神健康評估之重要性，但對象為中年女性而非老年人。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">社會決定因素</span><span class="tag">長期照護</span><span class="tag">篩檢評估</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43148445/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩺</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>探索個人變數以更好理解疼痛敏感度測量之變異性：無疼痛參與者橫斷面研究</h3>
+          <p class="journal-source">European journal of pain (London, England)</p>
+          <p>焦慮、BMI、活動水準等個人變數與機械性疼痛閾值相關，年齡與慢性壓力與熱敏感度相關，但解釋變異度低（4.8%-23.2%），對老年焦慮臨床實踐僅具基礎研究價值。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">慢性疼痛</span><span class="tag">篩檢評估</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43145668/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🦠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>根據患者自我報告症狀及研究特定複合操作定義，長新冠之健康相關生活品質與臨床變數：入院新冠患者隊列研究</h3>
+          <p class="journal-source">Journal of psychiatric research</p>
+          <p>住院新冠患者中，較年輕、住院時間較長、焦慮分數較高及生活品質較差與長新冠相關，焦慮為兩種長新冠定義的共同獨立預測因子，但平均年齡63歲且非專門老年隊列。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">多重共病</span><span class="tag">長期照護</span><span class="tag">篩檢評估</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43142776/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🎖️</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>STEP-Home跨診斷團體重整工作坊與9/11後退伍軍人之神經行為與精神健康症狀改善：隨機對照試驗的次要分析</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>跨診斷團體重整工作坊可減少退伍軍人之神經行為與憂鬱症狀，焦慮與壓力亦有改善趨勢，但對象為9/11後退伍軍人，非專門老年族群，臨床推廣至高齡者需謹慎。</p>
+          <div class="card-footer">
+            <span class="tag">老年焦慮</span><span class="tag">心理治療</span><span class="tag">認知行為治療</span><span class="tag">多重共病</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43139237/" target="_blank" rel="noopener noreferrer">PubMed &rarr;</a>
+          </div>
+        </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分布</div>
+            <div class="topic-row">
+              <span class="topic-name">老年焦慮</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">40</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">篩檢評估</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:30%"></div></div>
+              <span class="topic-count">12</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">多重共病</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:28%"></div></div>
+              <span class="topic-count">11</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">老年護理</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">10</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">數位介入</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">非藥物治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">照顧者負擔</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:5%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">社會決定因素</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:20%"></div></div>
+              <span class="topic-count">8</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">長期照護</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:15%"></div></div>
+              <span class="topic-count">6</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">安寧療護</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:5%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">跨文化</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:5%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">失智症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">輕度認知障礙</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:10%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">衰弱症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:5%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">慢性疼痛</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:13%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">孤獨感</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">社會孤立</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">藥物治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:5%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">心理治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:10%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">遠距醫療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:5%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">老年憂鬱症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:15%"></div></div>
+              <span class="topic-count">6</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">流行病學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">跌倒恐懼</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:5%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">失眠</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:3%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經影像</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:5%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">發炎標記</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:3%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">壓力荷爾蒙</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:3%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">臨終焦慮</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:3%"></div></div>
+              <span class="topic-count">1</span>
+            </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">老年焦慮</span><span class="keyword">篩檢評估</span><span class="keyword">多重共病</span><span class="keyword">數位介入</span><span class="keyword">非藥物治療</span><span class="keyword">照顧者負擔</span><span class="keyword">社會決定因素</span><span class="keyword">長期照護</span><span class="keyword">安寧療護</span><span class="keyword">跨文化</span><span class="keyword">失智症</span><span class="keyword">輕度認知障礙</span><span class="keyword">衰弱症</span><span class="keyword">慢性疼痛</span><span class="keyword">孤獨感</span><span class="keyword">社會孤立</span><span class="keyword">藥物治療</span><span class="keyword">心理治療</span><span class="keyword">遠距醫療</span><span class="keyword">老年護理</span><span class="keyword">流行病學</span></div></div>
+
+  <div class="links-section">
+    <a href="https://www.leepsyclinic.com/" class="link-card" target="_blank" rel="noopener noreferrer">
+      <span class="link-icon">🏥</span>
+      <span class="link-text">李政洋身心診所首頁</span>
+      <span class="link-arrow">&rarr;</span>
+    </a>
+    <a href="https://blog.leepsyclinic.com/" class="link-card" target="_blank" rel="noopener noreferrer">
+      <span class="link-icon">📬</span>
+      <span class="link-text">訂閱電子報</span>
+      <span class="link-arrow">&rarr;</span>
+    </a>
+    <a href="https://buymeacoffee.com/CYlee" class="link-card" target="_blank" rel="noopener noreferrer">
+      <span class="link-icon">☕</span>
+      <span class="link-text">Buy Me a Coffee</span>
+      <span class="link-arrow">&rarr;</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：NVIDIA Nemotron</span>
+    <span><a href="https://github.com/u8901006/elder-anxiety">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
