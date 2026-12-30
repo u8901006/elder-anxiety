@@ -8,8 +8,8 @@ const API_BASE =
   process.env.NVIDIA_API_BASE ||
   "https://integrate.api.nvidia.com/v1";
 const MODELS = [
-  "nvidia/nemotron-3.5-super-vl-120b-a12b",
-  "mistralai/mistral-large-4-1t-a52b",
+  "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "nvidia/nemotron-3-ultra-550b-a55b",
 ];
 const MAX_TOKENS = 16384;
 const REQUEST_TIMEOUT = 480000;
@@ -292,6 +292,10 @@ ${papersText}
           console.error(
             `[ERROR] HTTP ${resp.statusCode}: ${resp.body.slice(0, 300)}`
           );
+          if (resp.statusCode >= 500 && attempt < 2) {
+            await sleep(15000);
+            continue;
+          }
           break;
         }
 
